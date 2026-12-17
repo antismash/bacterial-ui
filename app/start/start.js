@@ -8,7 +8,7 @@ angular.module('antismash.ui.bacterial.as_start', ['ngFileUpload'])
             vm.valid_endings = '.gbk,.gb,.gbff,.emb,.embl,.fa,.fasta,.fna';
             vm.valid_gff_endings = '.gff,.gff3';
 
-            vm.run_beta = false;
+            vm.run_beta = true;
 
             vm.upload_sideload_file = false;
             vm.sideload_files = [];
@@ -18,8 +18,9 @@ angular.module('antismash.ui.bacterial.as_start', ['ngFileUpload'])
 
             vm.extra_features = [
                 { id: 'knownclusterblast', description: 'KnownClusterBlast', default: true, stable: true, beta: true },
-                { id: 'clusterblast', description: 'ClusterBlast', default: false, stable: true, beta: true },
                 { id: 'cc_mibig', description: 'MIBiG cluster comparison', default: true, stable: true, beta: true },
+                { id: 'subclusters', description: 'Subclusters analysis', default: true, stable: false, beta: true },
+                { id: 'clusterblast', description: 'ClusterBlast', default: false, stable: true, beta: true },
                 { id: 'asf', description: 'ActiveSiteFinder', default: true, stable: true, beta: true },
                 { id: 'rre', description: 'RREFinder', default: true, stable: true, beta: true },
                 { id: 'clusterhmmer', description: 'Cluster Pfam analysis', default: false, stable: true, beta: true },
@@ -48,7 +49,7 @@ angular.module('antismash.ui.bacterial.as_start', ['ngFileUpload'])
             vm.genefinder = 'prodigal';
 
             vm.submit = function (form) {
-                vm.submission.jobtype = vm.run_beta ? 'antismash8' : 'antismash8';
+                vm.submission.jobtype = vm.run_beta ? 'antismash9' : 'antismash8';
                 vm.active_submission = true;
                 vm.errror_message = null;
 
